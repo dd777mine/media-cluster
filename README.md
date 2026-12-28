@@ -50,7 +50,7 @@ Turn the computers you already own into one machine for video work. Add a folder
 
 ## Getting started
 
-1. Build (there are no prebuilt releases yet):
+1. Download `media-cluster.exe` from [Releases](https://github.com/dd777mine/media-cluster/releases/latest). The file is not signed, so Windows SmartScreen may warn you: **More info → Run anyway**. Or build it yourself:
    ```powershell
    go build -trimpath -ldflags "-s -w -H windowsgui" -o media-cluster.exe ./cmd/media-cluster
    ```
