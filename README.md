@@ -65,3 +65,7 @@ Port 8095 is meant for your home network or a VPN. Do not forward it to the inte
 ## Status
 
 Early version. Expect rough edges, and please report them.
+
+## License
+
+[GPL-3.0](LICENSE). The speech engine is downloaded from [Tachyscribe](https://github.com/dd777mine/tachyscribe), which is GPL-3.0 too.

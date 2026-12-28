@@ -31,3 +31,7 @@ go build -trimpath -ldflags "-s -w -H windowsgui" -o media-cluster.exe ./cmd/med
 
 ## Безопасность
 Открывай порт 8095 только в домашней сети или через VPN. В интернет его не пробрасывай.
+
+## Лицензия
+
+[GPL-3.0](LICENSE).
