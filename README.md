@@ -1,31 +1,67 @@
+![Media Cluster: your own PCs compress your videos and write the subtitles](images/cover.svg)
+
 # Media Cluster
 
-Сжимает домашнее видео на всех твоих ПК сразу. Один ПК главный и держит очередь, остальные подключаются к нему и помогают. Оригиналы не меняются никогда: рядом появляется сжатая копия.
+Turn the computers you already own into one machine for video work. Add a folder once, and every PC with a suitable GPU takes files from a shared queue: it compresses the video, writes the subtitles, or both. Everything runs on your own network. Nothing is uploaded to a cloud.
 
-## Что умеет
-- Сжатие на видеокарте (NVIDIA NVENC или AMD) через `ffmpeg`, с проверкой результата.
-- Подключение второго ПК без ссылок: он находит главный в сети, на главном сверяешь код и жмёшь «Разрешить».
-- Приглашения ссылкой: на час, день, неделю или навсегда, с отзывом.
-- Субтитры `.srt`: [Tachyscribe](https://github.com/dd777mine/tachyscribe) скачивается по кнопке и запускается сам (Windows, NVIDIA, около 1,8 ГБ видеопамяти). Можно указать и другой сервер.
-- Проба на 20 секунд: размер и качество до запуска.
-- Слежение за папками.
-- Если главный ПК пропал, каждый доделывает свои файлы и досылает результат позже.
-- Интерфейс: русский, английский, украинский.
+[Русская версия](README.ru.md)
 
-## Что нужно
-- Windows 10/11 (значок возле часов и окно). Linux: без значка, управление из браузера и командами.
-- `ffmpeg` и `ffprobe` в системе или рядом с программой.
-- Видеокарта с аппаратным кодированием. Без неё ПК только отдаёт и принимает свои файлы.
+![Queue: video compression and speech to text side by side](images/queue.jpg)
 
-## Запуск
-Запусти `media-cluster.exe`. На первом ПК нажми «Сделать этот ПК главным», на остальных выбери найденный и нажми «Подключиться».
+## Features
 
-Субтитры: при добавлении выбери «Субтитры» и один раз нажми «Скачать распознавание».
+### Video compression
+- Hardware encoding through `ffmpeg`: **NVIDIA NVENC** or **AMD AMF**, to **HEVC** or **H.264**.
+- Ready-made profiles, or your own: quality level, encoder preset, resolution limit, audio handling.
+- **20-second trial**: see the real size and quality before you start a big batch.
+- Every result is checked after encoding.
+- **Originals are never changed or moved.** The compressed copy appears next to them.
 
-## Сборка
-```powershell
-go build -trimpath -ldflags "-s -w -H windowsgui" -o media-cluster.exe ./cmd/media-cluster
-```
+### Speech to text and subtitles
+- Creates `.srt` subtitles for any video or audio file, for one file or a whole folder.
+- Powered by [Tachyscribe](https://github.com/dd777mine/tachyscribe). One button downloads the engine and models; after that it works offline.
+- English, Russian and Ukrainian, detected automatically.
+- **Built-in viewer**: video player, text by phrase with timestamps, click to jump, follow the spoken word, search, export to TXT, SRT, VTT or JSON.
+- Can use your own speech recognition server instead.
 
-## Безопасность
-Открывай порт 8095 только в домашней сети или через VPN. В интернет его не пробрасывай.
+![Built-in viewer: play the video, search the text, export subtitles](images/speech-to-text.jpg)
+
+### Several computers, one queue
+- One PC is the main one and holds the queue. The others join it and help.
+- **No addresses to type** on a home network: the new PC finds the main one, you compare a code and click Allow.
+- Invitation links for one hour, a day, a week or forever, revocable at any time.
+- If the main PC goes offline, each computer finishes its own files and reports back later.
+- Join or leave a cluster at any moment from the settings.
+
+### Everyday comfort
+- **Watched folders**: new files are picked up automatically.
+- Progress, FPS, speed, size before and after, time remaining.
+- Pause, reorder, retry.
+- Interface in English, Russian and Ukrainian.
+
+## Requirements
+
+| | |
+|---|---|
+| System | Windows 10/11 with tray icon and window. Linux: no tray, control from a browser or the command line. |
+| Tools | `ffmpeg` and `ffprobe` installed, or placed next to the program. |
+| Video compression | A GPU with hardware encoding. A PC without one can still add its own files and receive the results. |
+| Built-in speech to text | Windows and an NVIDIA GPU with about 1.8 GB of free video memory. |
+
+## Getting started
+
+1. Build (there are no prebuilt releases yet):
+   ```powershell
+   go build -trimpath -ldflags "-s -w -H windowsgui" -o media-cluster.exe ./cmd/media-cluster
+   ```
+2. Run `media-cluster.exe`. On the first PC choose **Make this PC the main one**.
+3. On every other PC pick the one that was found and click **Connect**.
+4. Add files or a folder, then choose video, subtitles, or both.
+
+## Security
+
+Port 8095 is meant for your home network or a VPN. Do not forward it to the internet.
+
+## Status
+
+Early version. Expect rough edges, and please report them.

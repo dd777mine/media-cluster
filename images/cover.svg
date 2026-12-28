@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#15233b"/></linearGradient></defs>
+<rect width="1280" height="560" rx="24" fill="url(#bg)"/>
+<text x="72" y="122" font-size="68" font-weight="700" fill="#fff">Media Cluster</text>
+<text x="74" y="170" font-size="27" fill="#a9b8d0">Your own PCs compress your videos and write the subtitles. No cloud.</text>
+<g font-size="21" fill="#e6edf7">
+<g transform="translate(72,222)"><rect width="540" height="62" rx="12" fill="#ffffff" fill-opacity=".07"/><circle cx="32" cy="31" r="8" fill="#3fb950"/><text x="58" y="39">GPU video compression — HEVC or H.264</text></g>
+<g transform="translate(72,298)"><rect width="540" height="62" rx="12" fill="#ffffff" fill-opacity=".07"/><circle cx="32" cy="31" r="8" fill="#58a6ff"/><text x="58" y="39">Speech to text and subtitles, offline</text></g>
+<g transform="translate(72,374)"><rect width="540" height="62" rx="12" fill="#ffffff" fill-opacity=".07"/><circle cx="32" cy="31" r="8" fill="#d2a8ff"/><text x="58" y="39">One queue shared by all your computers</text></g>
+<g transform="translate(72,450)"><rect width="540" height="62" rx="12" fill="#ffffff" fill-opacity=".07"/><circle cx="32" cy="31" r="8" fill="#f0883e"/><text x="58" y="39">Watched folders, originals never touched</text></g>
+</g>
+<g stroke="#58a6ff" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" fill="none"><path d="M940 300 L780 250"/><path d="M940 300 L1110 250"/><path d="M940 300 L940 430"/></g>
+<g fill="#1f2d47" stroke="#4b6a9b" stroke-width="3">
+<rect x="700" y="196" width="150" height="96" rx="10"/><rect x="1040" y="196" width="150" height="96" rx="10"/><rect x="865" y="420" width="150" height="96" rx="10"/><circle cx="940" cy="300" r="62"/></g>
+<path d="M922 270 L972 300 L922 330 Z" fill="#fff"/>
+<g text-anchor="middle" font-size="19" fill="#e6edf7"><text x="775" y="251">Desktop</text><text x="1115" y="251">Laptop</text><text x="940" y="475">Server</text></g>
+<g fill="#3fb950"><rect x="718" y="270" width="96" height="6" rx="3"/><rect x="1058" y="270" width="62" height="6" rx="3"/><rect x="883" y="494" width="114" height="6" rx="3"/></g>
+</svg>

@@ -545,6 +545,7 @@ R('\\(ср\\. ('+N+')\\)',n=>L2('(avg ','(сер. ')+n+')');
 R('('+N+') млн кадров',n=>n+L2('M frames',' млн кадрів'));
 R('('+N+') кадров',n=>n+L2(' frames',' кадрів'));
 R('до (\\d+)',n=>L2('up to ','до ')+n);
+R('(.+) · звук: (.+)',(a,x)=>or(a)+L2(' · audio: ',' · звук: ')+or(x));
 R('звук: (.+)',s=>L2('audio: ','звук: ')+or(s));
 R('(.*)\\. Сжато сильнее, с CQ (.+)',(a,n)=>or(a)+L2('. Compressed harder, with CQ ','. Стиснуто сильніше, з CQ ')+n);
 R('Без перекодирования: (.*)',s=>L2('Not re-encoded: ','Без перекодування: ')+s);
@@ -599,7 +600,7 @@ function tr(s){
  /* многострочный блок «Подробности»: переводим только начала строк */
  if(s.includes('\n')){const o=s.replace(/^(Добавлен|Начат|Готов|Считал): /gm,(m,k)=>({'Добавлен':L2('Added','Додано'),'Начат':L2('Started','Почато'),'Готов':L2('Finished','Готовий'),'Считал':L2('Encoded by','Рахував')})[k]+': ').replace(/^Не вышло на /gm,L2('Failed on ','Не вийшло на '));return o!=s?o:null}
  /* «ПК · карта: причина простоя» */
- const m=/^(.+ · .+?): (.+)$/.exec(s);if(m){const r=tr(m[2]);if(r!=null)return m[1]+': '+r}
+ const m=/^(.+ · .+?): (.+)$/.exec(s);if(m){const r=tr(m[2]);if(r!=null)return or(m[1])+': '+r}
  for(const[re,fn]of RULES){const g=re.exec(s);if(g){v=fn(...g.slice(1),s);if(v!=null)return v}}
  if(s.includes(' · ')){const a=s.split(' · '),b=a.map(or);if(b.some((x,i)=>x!==a[i]))return b.join(' · ')}
  return null}
@@ -608,7 +609,7 @@ function tr(s){
 const DATA='.c-n,.c-g,.paths li,aside h2,td.name,.pcl>b,#found b,#lang,#lang option,script,style,textarea';
 const done=new WeakMap;
 function text(n){
- const s=n.nodeValue;if(!s||done.get(n)===s||!/[а-яёА-ЯЁ]/.test(s))return;
+ const s=n.nodeValue;if(!s||(!en&&done.get(n)===s)||!/[а-яёА-ЯЁ]/.test(s))return;
  if(n.parentElement?.matches(DATA))return;
  const t=s.trim(),v=tr(t);if(v==null||v===t)return;
  const out=s.replace(t,()=>v);done.set(n,out);n.nodeValue=out}
